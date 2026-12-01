@@ -1,22 +1,54 @@
-# One JSON object per line. `expected_sources` are substrings matched against chunk `source`;
-# a question counts as a hit if ANY expected source appears in the top-k. Extend this to 30-50 questions.
-# type: exact (API names -> BM25 should shine) | conceptual (dense should shine) | multi_hop | version_trap
-{"id": "q01", "type": "exact", "question": "What does Chart.transform_calculate do and how do I use it?", "expected_sources": ["api/altair.Chart.transform_calculate", "transform/calculate.rst"]}
-{"id": "q02", "type": "exact", "question": "What does alt.condition do?", "expected_sources": ["api/altair.condition", "interactions/parameters.rst"]}
-{"id": "q03", "type": "exact", "question": "How do I use transform_density to build a density estimate?", "expected_sources": ["transform/density.rst", "density_stack.py", "api/altair.Chart.transform_density"]}
-{"id": "q04", "type": "exact", "question": "What is the difference between mark_point and mark_circle?", "expected_sources": ["marks/point.rst", "marks/circle.rst"]}
-{"id": "q05", "type": "conceptual", "question": "How do I add an interval selection to a chart?", "expected_sources": ["interactions/parameters.rst"]}
-{"id": "q06", "type": "version_trap", "question": "How do I use selection_single to select one point?", "expected_sources": ["interactions/parameters.rst"]}
-{"id": "q07", "type": "version_trap", "question": "What replaced add_selection?", "expected_sources": ["api/altair.Chart.add_params", "api/altair.Chart.add_selection", "interactions/parameters.rst"]}
-{"id": "q08", "type": "conceptual", "question": "How do I make a bar chart that highlights on hover?", "expected_sources": ["multiline_highlight.py", "interactive_bar_select_highlight.py", "scatter_point_paths_hover.py", "interactions/parameters.rst"]}
-{"id": "q09", "type": "conceptual", "question": "How do I link two charts with a shared brush?", "expected_sources": ["scatter_linked_brush.py", "interactive_brush.py", "interactive_cross_highlight.py", "interactive_layered_crossfilter.py", "interactions/parameters.rst"]}
-{"id": "q10", "type": "multi_hop", "question": "How do I layer a rule at the mean on top of a chart?", "expected_sources": ["bar_chart_with_mean_line.py", "histogram_with_a_global_mean_overlay.py", "compound_charts.rst"]}
-{"id": "q11", "type": "conceptual", "question": "How do I save a chart as a PNG or SVG file?", "expected_sources": ["saving_charts.rst", "api/altair.Chart.save"]}
-{"id": "q12", "type": "conceptual", "question": "How do I plot a dataset with more than 5000 rows?", "expected_sources": ["large_datasets.rst", "data_transformers.rst"]}
-{"id": "q13", "type": "conceptual", "question": "How do I bind a slider or dropdown to a parameter?", "expected_sources": ["bindings_widgets.rst", "slider_cutoff.py"]}
-{"id": "q14", "type": "conceptual", "question": "How do I put two charts side by side?", "expected_sources": ["compound_charts.rst", "api/altair.hconcat"]}
-{"id": "q15", "type": "conceptual", "question": "How do I work with dates and time units?", "expected_sources": ["times_and_dates.rst", "transform/timeunit.rst"]}
-{"id": "q16", "type": "conceptual", "question": "How do I make a normalized stacked bar chart?", "expected_sources": ["normalized_stacked_bar_chart.py", "encodings/channel_options.rst"]}
-{"id": "q17", "type": "multi_hop", "question": "How do I compute a rolling mean with a window transform and plot it?", "expected_sources": ["transform/window.rst", "bar_with_rolling_mean.py", "scatter_with_rolling_mean.py"]}
-{"id": "q18", "type": "multi_hop", "question": "How can I fit and display a regression line on a scatter plot?", "expected_sources": ["transform/regression.rst", "poly_fit_regression.py"]}
-{"id": "q19", "type": "conceptual", "question": "How do I install Altair?", "expected_sources": ["getting_started/installation.rst"]}
+# One JSON object per line (lines starting with # are ignored).
+#   expected_sources: substrings matched against a chunk's `source`; a question is a HIT if ANY appears in the top-k.
+#   evidence:         terms (case-insensitive) that must appear in at least one expected source's text. Used only by
+#                     tests/test_golden_set.py to prove the answer really is in the corpus; retrieval eval ignores it.
+#   type:             exact (identifiers: BM25 should shine) | conceptual (dense should shine)
+#                     | multi_hop (needs 2+ pieces) | version_trap (old Altair 4 phrasing vs current API)
+{"id": "q01", "type": "exact", "question": "What does Chart.transform_calculate do and how do I use it?", "expected_sources": ["api/altair.Chart.transform_calculate", "transform/calculate.rst"], "evidence": ["transform_calculate"]}
+{"id": "q02", "type": "exact", "question": "What does alt.condition do?", "expected_sources": ["api/altair.condition", "interactions/parameters.rst"], "evidence": ["condition"]}
+{"id": "q03", "type": "exact", "question": "How do I use transform_density to build a density estimate?", "expected_sources": ["transform/density.rst", "density_stack.py", "api/altair.Chart.transform_density"], "evidence": ["transform_density"]}
+{"id": "q04", "type": "exact", "question": "What is the difference between mark_point and mark_circle?", "expected_sources": ["marks/point.rst", "marks/circle.rst"], "evidence": ["mark_point", "mark_circle"]}
+{"id": "q05", "type": "conceptual", "question": "How do I add an interval selection to a chart?", "expected_sources": ["interactions/parameters.rst"], "evidence": ["selection_interval"]}
+{"id": "q06", "type": "version_trap", "question": "How do I use selection_single to select one point?", "expected_sources": ["interactions/parameters.rst"], "evidence": ["selection_point"]}
+{"id": "q07", "type": "version_trap", "question": "What replaced add_selection?", "expected_sources": ["api/altair.Chart.add_params", "api/altair.Chart.add_selection", "interactions/parameters.rst"], "evidence": ["add_params"]}
+{"id": "q08", "type": "conceptual", "question": "How do I make a bar chart that highlights on hover?", "expected_sources": ["multiline_highlight.py", "interactive_bar_select_highlight.py", "scatter_point_paths_hover.py", "interactions/parameters.rst"], "evidence": ["highlight"]}
+{"id": "q09", "type": "conceptual", "question": "How do I link two charts with a shared brush?", "expected_sources": ["scatter_linked_brush.py", "interactive_brush.py", "interactive_cross_highlight.py", "interactive_layered_crossfilter.py", "interactions/parameters.rst"], "evidence": ["brush"]}
+{"id": "q10", "type": "multi_hop", "question": "How do I layer a rule at the mean on top of a chart?", "expected_sources": ["bar_chart_with_mean_line.py", "histogram_with_a_global_mean_overlay.py", "compound_charts.rst"], "evidence": ["mark_rule"]}
+{"id": "q11", "type": "conceptual", "question": "How do I save a chart as a PNG or SVG file?", "expected_sources": ["saving_charts.rst", "api/altair.Chart.save"], "evidence": ["png"]}
+{"id": "q12", "type": "conceptual", "question": "How do I plot a dataset with more than 5000 rows?", "expected_sources": ["large_datasets.rst", "data_transformers.rst"], "evidence": ["5000"]}
+{"id": "q13", "type": "conceptual", "question": "How do I bind a slider or dropdown to a parameter?", "expected_sources": ["bindings_widgets.rst", "slider_cutoff.py"], "evidence": ["bind"]}
+{"id": "q14", "type": "conceptual", "question": "How do I put two charts side by side?", "expected_sources": ["compound_charts.rst", "api/altair.hconcat"], "evidence": ["hconcat"]}
+{"id": "q15", "type": "conceptual", "question": "How do I work with dates and time units?", "expected_sources": ["times_and_dates.rst", "transform/timeunit.rst"], "evidence": ["timeunit"]}
+{"id": "q16", "type": "conceptual", "question": "How do I make a normalized stacked bar chart?", "expected_sources": ["normalized_stacked_bar_chart.py", "encodings/channel_options.rst"], "evidence": ["normalize"]}
+{"id": "q17", "type": "multi_hop", "question": "How do I compute a rolling mean with a window transform and plot it?", "expected_sources": ["transform/window.rst", "bar_with_rolling_mean.py", "scatter_with_rolling_mean.py"], "evidence": ["transform_window"]}
+{"id": "q18", "type": "multi_hop", "question": "How can I fit and display a regression line on a scatter plot?", "expected_sources": ["transform/regression.rst", "poly_fit_regression.py"], "evidence": ["regression"]}
+{"id": "q19", "type": "conceptual", "question": "How do I install Altair?", "expected_sources": ["getting_started/installation.rst"], "evidence": ["pip"]}
+{"id": "q20", "type": "exact", "question": "What parameters does alt.param accept?", "expected_sources": ["api/altair.param", "interactions/parameters.rst"], "evidence": ["alt.param("]}
+{"id": "q21", "type": "exact", "question": "What does alt.when do and how do I chain then and otherwise?", "expected_sources": ["api/altair.when", "interactions/parameters.rst"], "evidence": ["otherwise"]}
+{"id": "q22", "type": "exact", "question": "How do I use Chart.transform_filter with a field predicate?", "expected_sources": ["transform/filter.rst", "api/altair.Chart.transform_filter"], "evidence": ["transform_filter"]}
+{"id": "q23", "type": "exact", "question": "What does transform_window do and what window operations are available?", "expected_sources": ["transform/window.rst", "api/altair.Chart.transform_window"], "evidence": ["transform_window"]}
+{"id": "q24", "type": "exact", "question": "How does transform_fold reshape wide data into long format?", "expected_sources": ["transform/fold.rst", "api/altair.Chart.transform_fold"], "evidence": ["transform_fold"]}
+{"id": "q25", "type": "exact", "question": "How do I use alt.layer to combine charts into one?", "expected_sources": ["api/altair.layer", "compound_charts.rst"], "evidence": ["alt.layer"]}
+{"id": "q26", "type": "exact", "question": "What does mark_errorbar do and how are the error bars computed?", "expected_sources": ["marks/errorbar.rst", "errorbars_with_ci.py", "errorbars_with_std.py"], "evidence": ["mark_errorbar"]}
+{"id": "q27", "type": "conceptual", "question": "How do I make a chart fill the width of its container?", "expected_sources": ["customization.rst"], "evidence": ["container"]}
+{"id": "q28", "type": "conceptual", "question": "How do I sort the bars of a bar chart by value?", "expected_sources": ["bar_chart_sorted.py", "encodings/channel_options.rst"], "evidence": ["sort"]}
+{"id": "q29", "type": "conceptual", "question": "How do I make a pie or donut chart?", "expected_sources": ["pie_chart.py", "donut_chart.py", "marks/arc.rst"], "evidence": ["mark_arc"]}
+{"id": "q30", "type": "conceptual", "question": "How do I make a heatmap?", "expected_sources": ["simple_heatmap.py", "marks/rect.rst"], "evidence": ["mark_rect"]}
+{"id": "q31", "type": "conceptual", "question": "How do I show tooltips when hovering over points?", "expected_sources": ["scatter_tooltips.py", "multiline_tooltip.py", "encodings/channels.rst"], "evidence": ["tooltip"]}
+{"id": "q32", "type": "conceptual", "question": "How do I split a chart into small multiples by a field?", "expected_sources": ["scatter_faceted.py", "bar_chart_faceted_compact.py", "compound_charts.rst"], "evidence": ["facet"]}
+{"id": "q33", "type": "conceptual", "question": "How do I use a logarithmic scale on an axis?", "expected_sources": ["line_with_log_scale.py", "encodings/channel_options.rst"], "evidence": ["log"]}
+{"id": "q34", "type": "conceptual", "question": "How do I make a legend that filters the chart when I click it?", "expected_sources": ["interactive_legend.py", "interactions/parameters.rst"], "evidence": ["legend"]}
+{"id": "q35", "type": "conceptual", "question": "How do I draw a map from geographic shapes like countries or states?", "expected_sources": ["marks/geoshape.rst", "choropleth.py", "world_map.py"], "evidence": ["mark_geoshape"]}
+{"id": "q36", "type": "conceptual", "question": "How do I make layered charts use independent color scales?", "expected_sources": ["scale_resolve.rst", "api/altair.Chart.resolve_scale"], "evidence": ["resolve_scale"]}
+{"id": "q37", "type": "conceptual", "question": "Which renderer should I use to display charts in JupyterLab, VS Code or a notebook?", "expected_sources": ["display_frontends.rst"], "evidence": ["renderer"]}
+{"id": "q38", "type": "conceptual", "question": "How do I pass data to a chart from a pandas DataFrame or a URL?", "expected_sources": ["user_guide/data.rst"], "evidence": ["DataFrame"]}
+{"id": "q39", "type": "conceptual", "question": "How do I change the global theme or default look of all my charts?", "expected_sources": ["customization.rst", "configuration.rst"], "evidence": ["theme"]}
+{"id": "q40", "type": "version_trap", "question": "How do I create a selection with alt.selection(type='interval')?", "expected_sources": ["interactions/parameters.rst", "api/altair.selection_interval"], "evidence": ["selection_interval"]}
+{"id": "q41", "type": "version_trap", "question": "Should I use alt.condition or alt.when to color points based on a selection?", "expected_sources": ["interactions/parameters.rst", "api/altair.when", "api/altair.condition"], "evidence": ["alt.when"]}
+{"id": "q42", "type": "conceptual", "question": "How do I change the title of an axis?", "expected_sources": ["customization.rst", "encodings/index.rst"], "evidence": [".title("]}
+{"id": "q43", "type": "multi_hop", "question": "How do I build a scatter plot with a histogram that updates when I brush the scatter plot?", "expected_sources": ["selection_histogram.py", "interactive_layered_crossfilter.py", "scatter_linked_brush.py"], "evidence": ["brush"]}
+{"id": "q44", "type": "multi_hop", "question": "How do I put text labels on top of bars?", "expected_sources": ["bar_chart_with_labels.py", "marks/text.rst"], "evidence": ["mark_text"]}
+{"id": "q45", "type": "multi_hop", "question": "How do I show a confidence interval band around a line chart?", "expected_sources": ["line_with_ci.py", "marks/errorband.rst"], "evidence": ["errorband"]}
+{"id": "q46", "type": "multi_hop", "question": "How do I plot a cumulative sum over time?", "expected_sources": ["line_chart_with_cumsum.py", "cumulative_count_chart.py", "transform/window.rst"], "evidence": ["cumulative"]}
+{"id": "q47", "type": "multi_hop", "question": "How do I show the top N items and group the rest as Others?", "expected_sources": ["top_k_with_others.py", "top_k_items.py", "transform/window.rst"], "evidence": ["rank"]}
+{"id": "q48", "type": "multi_hop", "question": "How do I compute each category's percentage of the total?", "expected_sources": ["percentage_of_total.py", "transform/joinaggregate.rst", "line_percent.py"], "evidence": ["joinaggregate"]}
