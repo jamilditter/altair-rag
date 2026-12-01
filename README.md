@@ -68,22 +68,7 @@ tests/                  offline unit + integration tests
   `configure_*` API methods are skipped (≈100 near-identical setters).
 - **The corrective loop is opt-in** because it costs 2-4 extra LLM calls per question.
 
-## Development
-
-`make lint test` runs exactly what CI runs (GitHub Actions, Python 3.10 and 3.12). Tests are fully offline.
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
 ## Licensing note
 
 This repo is MIT-licensed and contains **no Altair documentation**: `ingest` clones `vega/altair` (BSD-3-Clause) at runtime into
 `data/`, which is git-ignored.
-
-## Known gaps / next steps
-
-1. **Grow the golden set** to 30-50 questions, and add answer-quality evaluation (faithfulness / relevance, e.g. Ragas or an LLM judge).
-   Add a no-retrieval baseline to confirm retrieval beats the model's memory, especially on the version-trap questions.
-2. Run `altair-rag eval`, read the misses, then tune one thing at a time: `MAX_CHUNK_CHARS`, `PREFETCH_K`, `RERANK_TOP_N`, `FINAL_K`, embedding model.
-3. Overlap between chunks is currently zero (sections are self-contained); try small overlap for long prose sections.
-4. Log every query + retrieved chunks + answer for failure analysis.
-5. Optional: add the Vega-Lite docs as a second source for multi-hop questions; LangGraph if you want the corrective loop as an explicit state graph.
-6. Gallery/user-guide URLs are best-effort reconstructions of the docs site paths; the `source` path is authoritative.
