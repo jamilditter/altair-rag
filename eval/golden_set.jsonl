@@ -1,0 +1,22 @@
+# One JSON object per line. `expected_sources` are substrings matched against chunk `source`;
+# a question counts as a hit if ANY expected source appears in the top-k. Extend this to 30-50 questions.
+# type: exact (API names -> BM25 should shine) | conceptual (dense should shine) | multi_hop | version_trap
+{"id": "q01", "type": "exact", "question": "What does Chart.transform_calculate do and how do I use it?", "expected_sources": ["api/altair.Chart.transform_calculate", "transform/calculate.rst"]}
+{"id": "q02", "type": "exact", "question": "What does alt.condition do?", "expected_sources": ["api/altair.condition", "interactions/parameters.rst"]}
+{"id": "q03", "type": "exact", "question": "How do I use transform_density to build a density estimate?", "expected_sources": ["transform/density.rst", "density_stack.py", "api/altair.Chart.transform_density"]}
+{"id": "q04", "type": "exact", "question": "What is the difference between mark_point and mark_circle?", "expected_sources": ["marks/point.rst", "marks/circle.rst"]}
+{"id": "q05", "type": "conceptual", "question": "How do I add an interval selection to a chart?", "expected_sources": ["interactions/parameters.rst"]}
+{"id": "q06", "type": "version_trap", "question": "How do I use selection_single to select one point?", "expected_sources": ["interactions/parameters.rst"]}
+{"id": "q07", "type": "version_trap", "question": "What replaced add_selection?", "expected_sources": ["api/altair.Chart.add_params", "api/altair.Chart.add_selection", "interactions/parameters.rst"]}
+{"id": "q08", "type": "conceptual", "question": "How do I make a bar chart that highlights on hover?", "expected_sources": ["multiline_highlight.py", "interactive_bar_select_highlight.py", "scatter_point_paths_hover.py", "interactions/parameters.rst"]}
+{"id": "q09", "type": "conceptual", "question": "How do I link two charts with a shared brush?", "expected_sources": ["scatter_linked_brush.py", "interactive_brush.py", "interactive_cross_highlight.py", "interactive_layered_crossfilter.py", "interactions/parameters.rst"]}
+{"id": "q10", "type": "multi_hop", "question": "How do I layer a rule at the mean on top of a chart?", "expected_sources": ["bar_chart_with_mean_line.py", "histogram_with_a_global_mean_overlay.py", "compound_charts.rst"]}
+{"id": "q11", "type": "conceptual", "question": "How do I save a chart as a PNG or SVG file?", "expected_sources": ["saving_charts.rst", "api/altair.Chart.save"]}
+{"id": "q12", "type": "conceptual", "question": "How do I plot a dataset with more than 5000 rows?", "expected_sources": ["large_datasets.rst", "data_transformers.rst"]}
+{"id": "q13", "type": "conceptual", "question": "How do I bind a slider or dropdown to a parameter?", "expected_sources": ["bindings_widgets.rst", "slider_cutoff.py"]}
+{"id": "q14", "type": "conceptual", "question": "How do I put two charts side by side?", "expected_sources": ["compound_charts.rst", "api/altair.hconcat"]}
+{"id": "q15", "type": "conceptual", "question": "How do I work with dates and time units?", "expected_sources": ["times_and_dates.rst", "transform/timeunit.rst"]}
+{"id": "q16", "type": "conceptual", "question": "How do I make a normalized stacked bar chart?", "expected_sources": ["normalized_stacked_bar_chart.py", "encodings/channel_options.rst"]}
+{"id": "q17", "type": "multi_hop", "question": "How do I compute a rolling mean with a window transform and plot it?", "expected_sources": ["transform/window.rst", "bar_with_rolling_mean.py", "scatter_with_rolling_mean.py"]}
+{"id": "q18", "type": "multi_hop", "question": "How can I fit and display a regression line on a scatter plot?", "expected_sources": ["transform/regression.rst", "poly_fit_regression.py"]}
+{"id": "q19", "type": "conceptual", "question": "How do I install Altair?", "expected_sources": ["getting_started/installation.rst"]}
